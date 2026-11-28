@@ -1,10 +1,15 @@
+
 FROM node:22-alpine
+
+RUN apk upgrade --no-cache
 
 WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm ci --omit=dev
+RUN npm ci --omit=dev \
+    && npm cache clean --force \
+    && rm -rf /usr/local/lib/node_modules/npm
 
 COPY app/ ./app/
 
