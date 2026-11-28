@@ -1,5 +1,10 @@
+
 pipeline {
     agent any
+
+    tools {
+        nodejs 'NodeJS-22'
+    }
 
     options {
         timestamps()
@@ -14,19 +19,19 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                bat 'npm ci'
+                sh 'npm ci'
             }
         }
 
         stage('Syntax Check') {
             steps {
-                bat 'npm run check'
+                sh 'npm run check'
             }
         }
 
         stage('Automated Tests') {
             steps {
-                bat 'npm test'
+                sh 'npm test'
             }
         }
     }
